@@ -1568,6 +1568,7 @@ a[hidden] { display: none !important; }
      BLOG POSTS. To add an article, copy one block below,
      give it a new slug, and put the newest first.
      ===================================================== */
+  var AUTHOR = 'Tumwesige Ronald, Software Engineer & Founder, Rontech Hub Uganda'; // default author for every article
   var POSTS = [
     {
       slug: 'avoid-mobile-money-scams',
@@ -2020,7 +2021,7 @@ a[hidden] { display: none !important; }
 
   /* ---------- Blog ---------- */
   $('blog-grid').innerHTML = POSTS.map(function (p) {
-    return '<a class="post-card" href="#blog/' + esc(p.slug) + '"><div class="post-meta"><span class="tagx">' + esc(p.tag) + '</span><span>' + esc(fmtDate(p.date)) + '</span><span>' + readTime(p.body) + '</span></div><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="more">Read article &rarr;</span></a>';
+    return '<a class="post-card" href="#blog/' + esc(p.slug) + '"><div class="post-meta"><span class="tagx">' + esc(p.tag) + '</span><span>' + esc(fmtDate(p.date)) + '</span><span>' + readTime(p.body) + '</span><span>By ' + esc(p.author || AUTHOR) + '</span></div><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="more">Read article &rarr;</span></a>';
   }).join('');
 
   function renderBlog(slug) {
@@ -2029,7 +2030,7 @@ a[hidden] { display: none !important; }
     if (!post) { list.hidden = false; art.hidden = true; return null; }
     var url = location.href.split('#')[0] + '#blog/' + post.slug;
     art.innerHTML = '<a class="back-link" href="#blog">' + ARROW + ' All articles</a>' +
-      '<div class="article"><div class="post-meta"><span class="tagx">' + esc(post.tag) + '</span><span>' + esc(fmtDate(post.date)) + '</span><span>' + readTime(post.body) + '</span></div>' +
+      '<div class="article"><div class="post-meta"><span class="tagx">' + esc(post.tag) + '</span><span>' + esc(fmtDate(post.date)) + '</span><span>' + readTime(post.body) + '</span><span>By ' + esc(post.author || AUTHOR) + '</span></div>' +
       '<h1>' + esc(post.title) + '</h1>' + post.body + '</div>' +
       '<div class="article-end"><div class="actions">' +
       '<a class="btn" href="#quote" data-page="quote">Get a quote</a>' +
